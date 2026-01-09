@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets J 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            color: #ff4d4d;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 0, 0, 0.2);
+            font-size: 1.2rem;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .red-flag {
+            cursor: pointer;
+            color: #ff4d4d;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .red-flag:hover {
+            color: #ff8080;
+            text-shadow: 0 0 5px rgba(255, 77, 77, 0.7);
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .image-card {
+            position: relative;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .image-card:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.7);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            background: rgba(255, 0, 0, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: rgba(255, 0, 0, 0.4);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            background: transparent;
+        }
+        
+        .speaking-male {
+            background: #4d9fff;
+            animation: pulse 1s infinite;
+        }
+        
+        .speaking-female {
+            background: #ff4d9f;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Red Flag Alphabets J 2026</h1>
+        <p class="subtitle">Mga babala sa relasyon na nagsisimula sa letra J</p>
+    </header>
+    
+    <div class="container">
+        <div class="controls">
+            <button id="maleVoiceBtn">Gamitin ang Lalaking Boses</button>
+            <button id="femaleVoiceBtn">Gamitin ang Babae na Boses</button>
+            <button id="stopSpeechBtn">Itigil ang Pananalita</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Red Flag</th>
+                        <th>Paliwanag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="red-flag" data-text="Joker">Joker <span class="voice-indicator"></span></td>
+                        <td>Palaging nagbibiro sa seryosong usapan</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="red-flag" data-text="Jealousy">Jealousy <span class="voice-indicator"></span></td>
+                        <td>Labis na selos na hindi na makontrol</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="red-flag" data-text="Jusko sila na ng ex ko hindi makamove on">Jusko sila na ng ex ko hindi makamove on <span class="voice-indicator"></span></td>
+                        <td>Hindi pa makapag-move on sa dating relasyon</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="red-flag" data-text="Juan tamad">Juan tamad <span class="voice-indicator"></span></td>
+                        <td>Tamad at walang ambisyon sa buhay</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="red-flag" data-text="Jailbooth">Jailbooth <span class="voice-indicator"></span></td>
+                        <td>May kaso o nabilanggo dati</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="red-flag" data-text="Jail kasi inutil">Jail kasi inutil <span class="voice-indicator"></span></td>
+                        <td>Nakakulong dahil sa katangahan</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="red-flag" data-text="Jealousy kaya maraming adultery">Jealousy kaya maraming adultery <span class="voice-indicator"></span></td>
+                        <td>Selos na nagdudulot ng pagkakamali</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="red-flag" data-text="Just being illegitimate">Just being illegitimate <span class="voice-indicator"></span></td>
+                        <td>Hindi legal o tama ang relasyon</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="red-flag" data-text="Just ignorant like a child">Just ignorant like a child <span class="voice-indicator"></span></td>
+                        <td>Parang bata ang pag-iisip</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="red-flag" data-text="Just premature">Just premature <span class="voice-indicator"></span></td>
+                        <td>Masyadong mabilis sa desisyon</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="red-flag" data-text="Just rush not patience">Just rush not patience <span class="voice-indicator"></span></td>
+                        <td>Madali magdesisyon walang pasensya</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="red-flag" data-text="Judgement ayoko ng tigil natin ito">Judgement ayoko ng tigil natin ito <span class="voice-indicator"></span></td>
+                        <td>Palaging naghuhusga</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="red-flag" data-text="Jump to conclusions ano ba tayo tapos na talaga">Jump to conclusions ano ba tayo tapos na talaga <span class="voice-indicator"></span></td>
+                        <td>Agad-agad nagbibigay ng desisyon</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="red-flag" data-text="Jowa pero hanggang kaibigan lang">Jowa pero hanggang kaibigan lang <span class="voice-indicator"></span></td>
+                        <td>May relasyon pero hindi malinaw</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="red-flag" data-text="Jowa pero walang label">Jowa pero walang label <span class="voice-indicator"></span></td>
+                        <td>Nag-aasahan pero walang kasunduan</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="red-flag" data-text="Just fun pero risky">Just fun pero risky <span class="voice-indicator"></span></td>
+                        <td>Para lang sa saya ngunit panganib</td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="red-flag" data-text="Jump to conclusion kasalanan nya may iba yan">Jump to conclusion kasalanan nya may iba yan <span class="voice-indicator"></span></td>
+                        <td>Agad nagbibigay ng conclusion na may iba</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="red-flag" data-text="Justify disrespect">Justify disrespect <span class="voice-indicator"></span></td>
+                        <td>Nagtatanggol ang hindi paggalang</td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="red-flag" data-text="Juvenile wag nya ayusin may iba yan">Juvenile wag nya ayusin may iba yan <span class="voice-indicator"></span></td>
+                        <td>Hindi matino ang pag-uugali</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="red-flag" data-text="Jilting walang desisyon let go kasi may iba nayan">Jilting walang desisyon let go kasi may iba nayan <span class="voice-indicator"></span></td>
+                        <td>Binabalewala at may iba na</td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="red-flag" data-text="Jeopardize gusto pero ayaw nya na">Jeopardize gusto pero ayaw nya na <span class="voice-indicator"></span></td>
+                        <td>Nagpapanganib sa relasyon</td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="red-flag" data-text="Justify bad behaviors">Justify bad behaviors <span class="voice-indicator"></span></td>
+                        <td>Nagtatanggol ang masamang ugali</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="image-gallery">
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag1/300/200.jpg" alt="Red Flag Image 1">
+                <div class="image-caption">Jealousy</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag2/300/200.jpg" alt="Red Flag Image 2">
+                <div class="image-caption">Joker</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag3/300/200.jpg" alt="Red Flag Image 3">
+                <div class="image-caption">Judgement</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag4/300/200.jpg" alt="Red Flag Image 4">
+                <div class="image-caption">Jump to Conclusions</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag5/300/200.jpg" alt="Red Flag Image 5">
+                <div class="image-caption">Justify Disrespect</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/redflag6/300/200.jpg" alt="Red Flag Image 6">
+                <div class="image-caption">Jilting</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Text-to-speech functionality
+            let speechSynthesis = window.speechSynthesis;
+            let currentVoice = null;
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find male and female voices (Tagalog if available)
+                maleVoice = voices.find(voice => voice.name.includes('Male') || voice.lang.includes('fil') || voice.lang.includes('tl')) || voices[0];
+                femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.lang.includes('fil') || voice.lang.includes('tl')) || voices[1];
+                
+                // Default to male voice
+                currentVoice = maleVoice;
+            }
+            
+            // Load voices immediately if available, otherwise wait for voiceschanged event
+            if (speechSynthesis.getVoices().length > 0) {
+                loadVoices();
+            } else {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Show notification
+            function showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Set male voice
+            document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+                currentVoice = maleVoice;
+                showNotification('Lalaking boses ang napili');
+            });
+            
+            // Set female voice
+            document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+                currentVoice = femaleVoice;
+                showNotification('Babaeng boses ang napili');
+            });
+            
+            // Stop speech
+            document.getElementById('stopSpeechBtn').addEventListener('click', function() {
+                speechSynthesis.cancel();
+                document.querySelectorAll('.voice-indicator').forEach(indicator => {
+                    indicator.classList.remove('speaking-male', 'speaking-female');
+                });
+                showNotification('Itinigil ang pananalita');
+            });
+            
+            // Speak text when clicking on red flag
+            document.querySelectorAll('.red-flag').forEach(element => {
+                element.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    const indicator = this.querySelector('.voice-indicator');
+                    
+                    // Cancel any ongoing speech
+                    speechSynthesis.cancel();
+                    
+                    // Remove all speaking indicators
+                    document.querySelectorAll('.voice-indicator').forEach(ind => {
+                        ind.classList.remove('speaking-male', 'speaking-female');
+                    });
+                    
+                    // Create new utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.voice = currentVoice;
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+                    
+                    // Add appropriate speaking indicator
+                    if (currentVoice === maleVoice) {
+                        indicator.classList.add('speaking-male');
+                    } else {
+                        indicator.classList.add('speaking-female');
+                    }
+                    
+                    // Remove indicator when speech ends
+                    utterance.onend = function() {
+                        indicator.classList.remove('speaking-male', 'speaking-female');
+                    };
+                    
+                    // Speak the text
+                    speechSynthesis.speak(utterance);
+                });
+            });
+            
+            // Add hover effect to images with hue saturation
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const img = this.querySelector('img');
+                    img.style.filter = 'hue-rotate(90deg) saturate(1.5)';
+                    img.style.boxShadow = '0 0 20px rgba(255, 77, 77, 0.7)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const img = this.querySelector('img');
+                    img.style.filter = '';
+                    img.style.boxShadow = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
